@@ -1,0 +1,355 @@
+# ENTRY FORMAT
+#
+# blocklists/whitelists:
+#   - name: "Display name"
+#     description: "Brief description"
+#     url: "https://example.com/my/awesome/blocklist"
+#     path: "/my/awesome/blocklist"
+#     format: hosts|adblock|auto
+#     enabled: true|false
+#     frequency: manual|daily|weekly|monthly|cron
+#     tags:
+#       - category
+#
+# FIELD DEFINITIONS: (* is required)
+# *name:        List display name
+#  description: What the list blocks
+#  url:         HTTP/HTTPS remote list URL
+#  path:        Absolute filesystem path (alternative to url)
+#  format:      hosts (ex. '0.0.0.0 example.com')
+#               adblock (ex. 'example.com')
+#               auto (attempts to autodetect list format, may fail ofc)
+# *enabled:     true/false toggle
+#  frequency:   Update schedule as an interval of time or in cronjob syntax (ex. '0 2 * * *')
+#  tags:        List of searchable categories for organization
+
+
+blocklists:
+  - name: "Blocklist Project - Malware"
+    description: "Malware domains from Blocklist Project"
+    url: "https://blocklistproject.github.io/Lists/malware.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - blocklist-project
+
+  - name: "Blocklist Project - Ransomware"
+    description: "Ransomware domains from Blocklist Project"
+    url: "https://blocklistproject.github.io/Lists/ransomware.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - ransomware
+      - malware
+      - blocklist-project
+
+  - name: "Blocklist Project - Scam"
+    description: "Scam domains from Blocklist Project"
+    url: "https://blocklistproject.github.io/Lists/scam.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - scam
+      - phishing
+      - blocklist-project
+
+  - name: "Blocklist Project - Fraud"
+    description: "Fraud domains from Blocklist Project"
+    url: "https://blocklistproject.github.io/Lists/fraud.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - fraud
+      - phishing
+      - blocklist-project
+
+  - name: "Blocklist Project - Abuse"
+    description: "Abused domains from Blocklist Project"
+    url: "https://blocklistproject.github.io/Lists/abuse.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - abuse
+      - malware
+      - blocklist-project
+
+  - name: "DandelionSprout Anti-Malware"
+    description: "Anti-malware hosts list"
+    url: "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareHosts.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+
+  - name: "DigitalSide Threat-Intel"
+    description: "Latest threat intelligence domains"
+    url: "https://osint.digitalside.it/Threat-Intel/lists/latestdomains.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - threat-intel
+
+  - name: "Disconnect Malvertising"
+    description: "Malicious advertising domains"
+    url: "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - malvertising
+      - advertising
+
+  - name: "Prigent Crypto"
+    description: "Cryptocurrency mining domains"
+    url: "https://v.firebog.net/hosts/Prigent-Crypto.txt"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - cryptomining
+      - malware
+
+  - name: "FadeMind Risk Hosts"
+    description: "High-risk domains"
+    url: "https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Risk/hosts"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - malware
+      - risk
+
+  - name: "Mandiant APT1"
+    description: "APT1 threat actor domains"
+    url: "https://bitbucket.org/ethanr/dns-blacklists/raw/8575c9f96e5b4a1308f2f12394abd86d0927a4a0/bad_lists/Mandiant_APT1_Report_Appendix_D.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - apt
+      - malware
+      - threat-intel
+
+  - name: "Phishing Army Extended"
+    description: "Extended phishing domains list"
+    url: "https://phishing.army/download/phishing_army_blocklist_extended.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - phishing
+
+  - name: "NoTrack Malware"
+    description: "NoTrack malware blocklist"
+    url: "https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-malware.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+
+  - name: "RPiList Malware"
+    description: "Raspberry Pi malware list"
+    url: "https://v.firebog.net/hosts/RPiList-Malware.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+
+  - name: "RPiList Phishing"
+    description: "Raspberry Pi phishing list"
+    url: "https://v.firebog.net/hosts/RPiList-Phishing.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - phishing
+
+  - name: "Spam404"
+    description: "Spam and malicious domains"
+    url: "https://raw.githubusercontent.com/Spam404/lists/master/main-blacklist.txt"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - spam
+      - malware
+
+  - name: "Stalkerware Indicators"
+    description: "Known stalkerware domains"
+    url: "https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - stalkerware
+      - malware
+      - privacy
+
+  - name: "URLhaus"
+    description: "URLhaus malware distribution sites"
+    url: "https://urlhaus.abuse.ch/downloads/hostfile/"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - threat-intel
+
+  - name: "Blocklist Project - Fraud NL"
+    description: "Fraud list (no leading IP)"
+    url: "https://blocklistproject.github.io/Lists/alt-version/fraud-nl.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - fraud
+      - phishing
+      - blocklist-project
+
+  - name: "Blocklist Project - Phishing NL"
+    description: "Phishing list (no leading IP)"
+    url: "https://blocklistproject.github.io/Lists/alt-version/phishing-nl.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - phishing
+      - blocklist-project
+
+  - name: "Blocklist Project - Ransomware NL"
+    description: "Ransomware list (no leading IP)"
+    url: "https://blocklistproject.github.io/Lists/alt-version/ransomware-nl.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - ransomware
+      - malware
+      - blocklist-project
+
+  - name: "CoinBlocker"
+    description: "Cryptocurrency mining blocklist"
+    url: "https://gitlab.com/ZeroDot1/CoinBlockerLists/-/raw/master/hosts"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - cryptomining
+      - malware
+
+  - name: "CERT Polska"
+    description: "Polish CERT threat domains"
+    url: "https://hole.cert.pl/domains/domains.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - threat-intel
+
+  - name: "NoCoin"
+    description: "Cryptocurrency mining prevention"
+    url: "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - cryptomining
+      - malware
+
+  - name: "MetaMask Phishing"
+    description: "Ethereum phishing domains"
+    url: "https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/master/src/hosts.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - phishing
+      - cryptocurrency
+
+  - name: "Blackbook"
+    description: "Comprehensive malicious domain list"
+    url: "https://raw.githubusercontent.com/stamparm/blackbook/master/blackbook.txt"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - threat-intel
+
+  - name: "WindowsSpyBlocker"
+    description: "Windows telemetry and tracking"
+    url: "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt"
+    format: auto
+    enabled: true
+    frequency: weekly
+    tags:
+      - telemetry
+      - tracking
+      - privacy
+      - windows
+
+  - name: "HaGezi DoH"
+    description: "DNS-over-HTTPS servers to prevent bypass"
+    url: "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh.txt"
+    format: adblock
+    enabled: true
+    frequency: weekly
+    tags:
+      - doh
+      - dns-bypass
+      - security
+
+  - name: "HaGezi Threat Intelligence"
+    description: "Aggregated threat intelligence feeds"
+    url: "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt"
+    format: adblock
+    enabled: true
+    frequency: manual
+    tags:
+      - malware
+      - threat-intel
+      - tracking
+
+  - name: "Public DoH Lists"
+    description: "Public DNS-over-HTTPS servers"
+    url: "https://raw.githubusercontent.com/jameshas/Public-DoH-Lists/main/lists/doh_domains_adblock.txt"
+    format: adblock
+    enabled: true
+    frequency: weekly
+    tags:
+      - doh
+      - dns-bypass
+      - security
+
+  - name: "Custom Blacklist"
+    description: "Local custom block entries"
+    path: "./custom-blacklist.list"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - custom
+      - local
+
+whitelists:
+  - name: "Custom Allowlist"
+    description: "Local custom allow entries"
+    path: "./custom-allowlist.list"
+    format: auto
+    enabled: true
+    frequency: manual
+    tags:
+      - custom
+      - local
